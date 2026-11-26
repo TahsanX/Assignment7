@@ -115,7 +115,11 @@ export const useAssessments = (p: Params) =>
   });
 
 export const useAssessment = (id: string) =>
-  useQuery({ queryKey: keys.assessment(id), queryFn: () => api.get<AssessmentDetail>(`/assessments/${id}`) });
+  useQuery({
+    queryKey: keys.assessment(id),
+    queryFn: () => api.get<AssessmentDetail>(`/assessments/${id}`),
+    enabled: !!id,
+  });
 
 export const useInvitations = (id: string, p: Params) =>
   useQuery({
