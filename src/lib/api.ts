@@ -32,6 +32,7 @@ async function request<T>(method: string, path: string, body?: Body): Promise<Ap
 
 export const api = {
   get: async <T>(path: string) => (await request<T>("GET", path)).data,
+  envelope: <T>(path: string) => request<T>("GET", path),
   list: async <T>(path: string): Promise<Paginated<T>> => {
     const r = await request<T[]>("GET", path);
     return { items: r.data, meta: r.meta as Meta };
