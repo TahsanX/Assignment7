@@ -241,7 +241,7 @@ export function ProblemForm({ problem }: { problem?: Problem }) {
                 </button>
               ))}
             </div>
-            {editing && <p className="text-xs text-muted-foreground">Type can't change after creation.</p>}
+            {editing && <p className="text-xs text-muted-foreground">Type can&apos;t change after creation.</p>}
           </fieldset>
           <Field label="Difficulty" htmlFor="difficulty">
             <NativeSelect id="difficulty" {...register("difficulty")}>

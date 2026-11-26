@@ -30,7 +30,7 @@ export function ContactForm() {
   const onSubmit = (d: ContactInput) => {
     const subject = encodeURIComponent(`[${d.topic}] Message from ${d.name}`);
     const body = encodeURIComponent(`${d.message}\n\n— ${d.name} <${d.email}>`);
-    window.location.href = `mailto:admin@codeassess.dev?subject=${subject}&body=${body}`;
+    window.location.assign(`mailto:admin@codeassess.dev?subject=${subject}&body=${body}`);
     toast.success("Your email app is open with the message ready to send.");
     reset();
   };
