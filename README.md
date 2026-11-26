@@ -5,7 +5,7 @@ Next.js frontend for **CodeAssess**, a developer assessment platform (B7A7, idea
 ```text
 Project Name            : CodeAssess — Developer Assessment & Coding Platform
 Backend Repo            : https://github.com/TahsanX/Assignment6
-Frontend Repo           : <frontend repo URL>
+Frontend Repo           : https://github.com/TahsanX/Assignment7
 Live Backend URL        : https://codeassess-backend.vercel.app
 Live Frontend URL       : https://codeassess-frontend.vercel.app
 API Documentation       : https://github.com/TahsanX/Assignment6#api-reference (Postman: postman/collection.json)
