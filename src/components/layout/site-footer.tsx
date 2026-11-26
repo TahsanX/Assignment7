@@ -52,7 +52,7 @@ export function SiteFooter() {
         ))}
       </div>
       <p className="border-t py-4 text-center text-xs text-muted-foreground">
-        © {new Date().getFullYear()} CodeAssess. Built with Next.js.
+        © CodeAssess. Built with Next.js.
       </p>
     </footer>
   );

@@ -12,18 +12,7 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
-import { serverFetch } from "@/lib/server-api";
-import type { PublicStats } from "@/lib/types";
-
-export const revalidate = 300;
-
-async function getStats() {
-  try {
-    return await serverFetch<PublicStats>("/public/stats", { revalidate: 300 });
-  } catch {
-    return null;
-  }
-}
+import { getPublicStats } from "@/lib/public-data";
 
 const FLOW = [
   {
@@ -54,7 +43,7 @@ const FEATURES = [
 ];
 
 export default async function HomePage() {
-  const stats = await getStats();
+  const stats = await getPublicStats();
 
   return (
     <>
