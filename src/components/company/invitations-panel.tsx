@@ -23,7 +23,7 @@ import type { AssessmentDetail, Invitation } from "@/lib/types";
 
 type InviteInput = z.infer<typeof inviteSchema>;
 interface InviteResult {
-  invited: { email: string; token?: string }[];
+  invited: { email: string; token?: string; emailSent?: boolean }[];
   skipped?: { email: string; reason: string }[];
 }
 
@@ -50,7 +50,12 @@ export function InvitationsPanel({ assessment }: { assessment: AssessmentDetail 
     mutationFn: (v: InviteInput) =>
       api.post<InviteResult>(`/assessments/${assessment.id}/invitations`, { emails: splitList(v.emails).map((e) => e.toLowerCase()) }),
     onSuccess: (r) => {
-      toast.success(`${r.invited.length} invitation(s) sent`);
+      const failed = r.invited.filter((i) => i.emailSent === false);
+      toast.success(`${r.invited.length} invitation(s) created, ${r.invited.length - failed.length} emailed`);
+      if (failed.length)
+        toast.error(`Email could not be delivered to: ${failed.map((i) => i.email).join(", ")}. Share the invite token instead.`, {
+          duration: 10000,
+        });
       if (r.skipped?.length) toast.warning(`${r.skipped.length} skipped: ${r.skipped.map((s) => s.email).join(", ")}`);
       setTokens(r.invited.filter((i): i is { email: string; token: string } => !!i.token));
       reset();
