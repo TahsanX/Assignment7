@@ -1,4 +1,5 @@
 import { CheckCircle2 } from "lucide-react";
+import { AuthClerkProvider } from "@/components/auth/clerk-provider";
 import { Logo } from "@/components/shared/logo";
 
 export default function AuthLayout({ children }: LayoutProps<"/">) {
@@ -29,7 +30,7 @@ export default function AuthLayout({ children }: LayoutProps<"/">) {
           <div className="mb-8 lg:hidden">
             <Logo />
           </div>
-          {children}
+          <AuthClerkProvider>{children}</AuthClerkProvider>
         </div>
       </main>
     </div>

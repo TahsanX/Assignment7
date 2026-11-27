@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { DemoLogin } from "@/components/auth/demo-login";
+import { GoogleButton } from "@/components/auth/google-button";
 import { LoginForm } from "@/components/auth/login-form";
 
 export const metadata: Metadata = {
@@ -16,6 +17,7 @@ export default function LoginPage() {
         <h1 className="text-2xl font-semibold tracking-tight">Welcome back 👋</h1>
         <p className="text-sm text-muted-foreground">Log in to your account</p>
       </div>
+      <GoogleButton />
       <Suspense>
         <LoginForm />
       </Suspense>

@@ -32,6 +32,19 @@ export const registerSchema = z
   });
 export type RegisterInput = z.infer<typeof registerSchema>;
 
+/** One-time role choice after a first Google sign-in. */
+export const onboardSchema = z
+  .object({
+    role: z.enum(["COMPANY", "CANDIDATE"]),
+    companyName: z.string().trim().max(120).optional(),
+    headline: z.string().trim().max(160).optional(),
+  })
+  .refine((d) => d.role !== "COMPANY" || (d.companyName?.length ?? 0) >= 2, {
+    path: ["companyName"],
+    message: "Company name must be at least 2 characters",
+  });
+export type OnboardInput = z.infer<typeof onboardSchema>;
+
 const optionalUrl = z.union([z.literal(""), z.url("Enter a full URL, e.g. https://example.com")]);
 
 export const nameSchema = z.object({
