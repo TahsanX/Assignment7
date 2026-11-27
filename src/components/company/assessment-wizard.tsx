@@ -196,7 +196,17 @@ export function AssessmentWizard() {
         ))}
       </ol>
 
-      <form onSubmit={handleSubmit((v) => create.mutate(v))} noValidate>
+      <form
+        onSubmit={(e) => {
+          // Only the explicit "Create draft" click on the review step may save.
+          if (step !== STEPS.length - 1) return e.preventDefault();
+          return handleSubmit((v) => create.mutate(v))(e);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && (e.target as HTMLElement).tagName !== "TEXTAREA") e.preventDefault();
+        }}
+        noValidate
+      >
         <Card>
           <CardHeader>
             <CardTitle>{STEPS[step].title}</CardTitle>
@@ -293,11 +303,11 @@ export function AssessmentWizard() {
             <ChevronLeft /> Back
           </Button>
           {step < STEPS.length - 1 ? (
-            <Button type="button" onClick={next}>
+            <Button key="next" type="button" onClick={next}>
               Next <ChevronRight />
             </Button>
           ) : (
-            <Button type="submit" disabled={create.isPending || values.passMarks > totalPoints}>
+            <Button key="submit" type="submit" disabled={create.isPending || values.passMarks > totalPoints}>
               {create.isPending && <Loader2 className="animate-spin" />} Create draft
             </Button>
           )}
