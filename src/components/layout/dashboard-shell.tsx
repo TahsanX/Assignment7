@@ -9,7 +9,8 @@ import { useEffect } from "react";
 import { toast } from "sonner";
 import { logoutAction } from "@/app/actions/auth";
 import { Logo } from "@/components/shared/logo";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { useMe } from "@/hooks/queries";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -108,6 +109,11 @@ function NotificationBell() {
 export function DashboardShell({ user, children }: { user: SessionUser; children: React.ReactNode }) {
   const { setUser, mobileNavOpen, setMobileNavOpen } = useSessionStore();
   const params = useSearchParams();
+  // The session cookie only holds id/name/email/role; the live profile supplies the logo or photo
+  // and any name change made after login.
+  const { data: me } = useMe();
+  const displayName = me?.name ?? user.name;
+  const avatarUrl = me?.companyProfile?.logoUrl ?? me?.candidateProfile?.avatarUrl ?? null;
 
   useEffect(() => setUser(user), [user, setUser]);
   useEffect(() => {
@@ -155,16 +161,17 @@ export function DashboardShell({ user, children }: { user: SessionUser; children
               }
             >
               <Avatar className="size-7">
+                {avatarUrl && <AvatarImage src={avatarUrl} alt="" className="object-cover" />}
                 <AvatarFallback className="bg-primary/10 text-xs text-primary">
-                  {initials(user.name)}
+                  {initials(displayName)}
                 </AvatarFallback>
               </Avatar>
-              <span className="hidden max-w-32 truncate text-sm sm:inline">{user.name}</span>
+              <span className="hidden max-w-32 truncate text-sm sm:inline">{displayName}</span>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
               <DropdownMenuGroup>
                 <DropdownMenuLabel>
-                  <p className="truncate font-medium text-foreground">{user.name}</p>
+                  <p className="truncate font-medium text-foreground">{displayName}</p>
                   <p className="truncate text-xs font-normal">{user.email}</p>
                 </DropdownMenuLabel>
               </DropdownMenuGroup>
